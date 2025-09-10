@@ -1,0 +1,56 @@
+﻿@model login_prueba1.Models.Usuario
+@{
+    ViewBag.Title = "Cambiar Contraseña";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div id="changePasswordForm">
+    <h2>Cambiar Contraseña</h2>
+
+    @using (Html.BeginForm("Editar", "Login", FormMethod.Post, new { id = "changePasswordFormElement" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.Hidden("id", Model.Id)
+
+        <div class="form-group">
+            <input type="text" name="nombres" value="@Model.Nombres" placeholder="Nombres" required />
+        </div>
+
+        <div class="form-group">
+            <input type="password" id="newPassword" name="passwordd" placeholder="Nueva contraseña" required />
+            <div class="strength-indicator">
+                <div id="newPasswordStrengthBar" class="strength-bar"></div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <input type="password" id="confirmNewPassword" placeholder="Confirmar nueva contraseña" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+    }
+
+    @if (TempData["MensajeActualizado"] != null)
+    {
+        <div class="success">@TempData["MensajeActualizado"]</div>
+    }
+
+    <div class="form-links">
+        @Html.ActionLink("Volver al panel", "Bienvenido", "Login")
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+(function(){
+  const pass = document.getElementById('newPassword');
+  const confirm = document.getElementById('confirmNewPassword');
+  const bar = document.getElementById('newPasswordStrengthBar');
+  function s(p){let n=0;if(p.length>=8)n++;if(/[A-Z]/.test(p))n++;if(/[0-9]/.test(p))n++;if(/[^A-Za-z0-9]/.test(p))n++;return n;}
+  function paint(n){bar.className='strength-bar';if(n<=1)bar.classList.add('strength-weak');else if(n<=3)bar.classList.add('strength-medium');else bar.classList.add('strength-strong');}
+  pass.addEventListener('input',()=>paint(s(pass.value)));
+  document.getElementById('changePasswordFormElement').addEventListener('submit',function(e){
+    if(pass.value!==confirm.value){ e.preventDefault(); alert('Las contraseñas no coinciden'); }
+  });
+})();
+    </script>
+}

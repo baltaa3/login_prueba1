@@ -1,0 +1,15 @@
+﻿@{
+    ViewBag.Title = "Bienvenido";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div id="dashboard">
+    <div class="welcome">
+        <h2>¡Bienvenido!</h2>
+        <div class="user-info">
+            <p><strong>Usuario:</strong> @ViewBag.NombreUsuario</p>
+            <p><strong>Último acceso:</strong> @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</p>
+        </div>
+        @Html.ActionLink("Cambiar Contraseña", "Editar", "Login", null, new { @class = "btn btn-secondary" })
+        @Html.ActionLink("Cerrar Sesión", "CerrarSesion", "Login", null, new { @class = "btn btn-primary" })
+    </div>
+</div>

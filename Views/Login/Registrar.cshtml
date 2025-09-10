@@ -1,0 +1,72 @@
+﻿@{
+    ViewBag.Title = "Crear Cuenta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div id="registerForm">
+    <h2>Crear Cuenta</h2>
+
+    @using (Html.BeginForm("Registrar", "Login", FormMethod.Post, new { id = "registerFormElement" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="form-group">
+            <input type="text" name="nombres" placeholder="Nombre completo" required />
+        </div>
+        <div class="form-group">
+            <input type="email" name="correo" placeholder="Correo electrónico" required />
+        </div>
+
+        <div class="form-group">
+            <input type="password" id="registerPassword" name="passwordd" placeholder="Contraseña" required />
+            <div class="strength-indicator">
+                <div id="strengthBar" class="strength-bar"></div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <input type="password" id="confirmPassword" placeholder="Confirmar contraseña" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Crear Cuenta</button>
+    }
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <div class="error">@ViewBag.Mensaje</div>
+    }
+
+    <div class="form-links">
+        @Html.ActionLink("¿Ya tienes cuenta? Inicia sesión", "Index", "Login")
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+(function(){
+  const pass = document.getElementById('registerPassword');
+  const confirm = document.getElementById('confirmPassword');
+  const bar = document.getElementById('strengthBar');
+
+  function strength(p){
+    let s = 0;
+    if (p.length >= 8) s++;
+    if (/[A-Z]/.test(p)) s++;
+    if (/[0-9]/.test(p)) s++;
+    if (/[^A-Za-z0-9]/.test(p)) s++;
+    return s;
+  }
+  function paint(n){
+    bar.className = 'strength-bar';
+    if(n<=1) bar.classList.add('strength-weak');
+    else if(n<=3) bar.classList.add('strength-medium');
+    else bar.classList.add('strength-strong');
+  }
+  pass.addEventListener('input', ()=>paint(strength(pass.value)));
+  document.getElementById('registerFormElement').addEventListener('submit', function(e){
+    if(pass.value !== confirm.value){
+      e.preventDefault();
+      alert('Las contraseñas no coinciden');
+    }
+  });
+})();
+    </script>
+}
